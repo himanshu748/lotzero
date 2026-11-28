@@ -26,9 +26,12 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - name: Judge release export builds
+      - name: Verify the untouched judge export
         run: |
           node scripts/prepare-source.mjs --output "$RUNNER_TEMP/judge" --judge-release
+          node scripts/prepare-source.mjs --verify-judge-release "$RUNNER_TEMP/judge"
+      - name: Judge release export builds
+        run: |
           cd "$RUNNER_TEMP/judge/lotzero"
           npm ci --no-audit --no-fund
           npm run build
