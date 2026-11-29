@@ -3,6 +3,8 @@ import type { Dataset, Scenario, AssertionId } from "../../../../src/contracts";
 import { DEFAULT_ASSERTIONS } from "../../../../src/contracts";
 import { ASSERTION_TITLES as assertionLabels } from "../../../../src/assertions/labels";
 import { Icon, SectionHead } from "../components/Primitives";
+import { hazardLabel } from "../finding-copy";
+
 export default function NewDrillForm({
   dataset,
   onRun,
@@ -71,9 +73,9 @@ export default function NewDrillForm({
                   setHazard(e.target.value as Scenario["hazard"])
                 }
               >
-                <option value="contamination">Contamination</option>
-                <option value="mislabeling">Mislabeling</option>
-                <option value="allergen">Undeclared allergen</option>
+                {(["contamination", "mislabeling", "allergen"] as const).map((value) => (
+                  <option key={value} value={value}>{hazardLabel(value)}</option>
+                ))}
               </select>
             </label>
             <label>

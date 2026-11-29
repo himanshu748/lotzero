@@ -17,7 +17,7 @@ export default function Home({ desk }: { desk: ReturnTypeOfUseRehearsal }) {
   const disabled = Boolean(desk.busy);
   const sampleAllowed = !data.dataset || isNorthstarSample(data.dataset);
   const snapshots = data.snapshots.filter((saved) =>
-    `${saved.result.scenario.sourceLotId} ${saved.result.scenario.hazard} ${saved.dataset.version}`
+    `${saved.result.scenario.sourceLotId} ${hazardLabel(saved.result.scenario.hazard)} ${saved.dataset.version}`
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
   );

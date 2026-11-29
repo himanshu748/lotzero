@@ -16,7 +16,7 @@ export function findingPopulation(a: Pick<AssertionResult,'checked'|'passed'|'st
   if (a.status === 'PASS') return `${a.passed} of ${a.checked} records meet this check`;
   return `${a.checked-a.passed} of ${a.checked} records need review`;
 }
-const HAZARD_LABELS: Record<string, string> = {contamination:'Contamination', mislabeling:'Mislabeling', allergen:'Allergen'};
+const HAZARD_LABELS: Record<string, string> = {contamination:'Contamination', mislabeling:'Mislabeling', allergen:'Undeclared allergen'};
 export function hazardLabel(hazard: string): string {
   return HAZARD_LABELS[hazard] ?? hazard;
 }

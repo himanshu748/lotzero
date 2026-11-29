@@ -19,3 +19,23 @@ test('mobile findings are expandable, keyboard operable and reduced-motion safe'
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const a11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(a11y.violations).toEqual([]);
 });
+
+test('a saved rehearsal can be found using the hazard name selected in the form', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Run Northstar sample (synthetic)' }).click();
+  await page.getByRole('button', { name: 'Save and follow up', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Follow-up', exact: true })).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: 'Start a new drill', exact: true }).click();
+  const hazard = 'Undeclared allergen';
+  await page.getByRole('combobox', { name: 'Hypothetical hazard' }).selectOption({ label: hazard });
+  await page.getByLabel('Scenario effective time (UTC)').fill('2026-10-28T09:00');
+  await page.getByRole('button', { name: 'Run rehearsal', exact: true }).click();
+  await page.getByRole('button', { name: 'Save and follow up', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Follow-up', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'LotZero Home' }).click();
+  await page.getByRole('searchbox', { name: 'Search saved rehearsals' }).fill(hazard);
+  await expect(page.getByRole('cell', { name: hazard, exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Open', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Rehearsal ING-A19' })).toBeVisible();
+});
