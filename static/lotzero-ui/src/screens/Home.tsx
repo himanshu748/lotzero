@@ -17,7 +17,7 @@ export default function Home({ desk }: { desk: ReturnTypeOfUseRehearsal }) {
   const disabled = Boolean(desk.busy);
   const sampleAllowed = !data.dataset || isNorthstarSample(data.dataset);
   const snapshots = data.snapshots.filter((saved) =>
-    `${saved.result.scenario.sourceLotId} ${hazardLabel(saved.result.scenario.hazard)} ${saved.dataset.version}`
+    `${saved.id} ${saved.result.scenario.sourceLotId} ${hazardLabel(saved.result.scenario.hazard)} ${saved.dataset.version}`
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
   );
@@ -100,7 +100,7 @@ export default function Home({ desk }: { desk: ReturnTypeOfUseRehearsal }) {
               <span className="sr-only">Search saved rehearsals</span>
               <input
                 type="search"
-                placeholder="Search by lot or scenario"
+                placeholder="Search by lot, scenario or saved ID"
                 aria-label="Search saved rehearsals"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}

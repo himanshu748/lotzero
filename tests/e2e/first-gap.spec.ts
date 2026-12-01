@@ -243,3 +243,33 @@ test('unsaved Follow-up offers explicit saving without silently persisting', asy
   await page.getByRole('dialog').getByRole('button',{name:'Save and follow up'}).click();
   await expect(page.getByRole('heading',{name:'Follow-up',exact:true})).toBeVisible();
 });
+
+test("a saved rehearsal ID finds the exact rehearsal when two share a lot", async ({ page }) => {
+  const nav = page.getByRole("navigation", { name: "Rehearsal navigation" });
+  const save = async () => {
+    await nav.getByRole("button", { name: "Follow-up", exact: true }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Save and follow up" }).click();
+    await page.getByText("Full saved reference", { exact: true }).click();
+    return (await page.getByText(/^ID /).locator("code").innerText()).trim();
+  };
+  const home = page.getByRole("button", { name: "LotZero Home", exact: true });
+  await sample(page);
+  const firstId = await save();
+  await home.click();
+  await page.getByRole("button", { name: "Start a new drill", exact: true }).click();
+  await page.getByLabel("Scenario effective time (UTC)").fill("2026-10-28T09:00");
+  await page.getByRole("button", { name: "Run rehearsal", exact: true }).click();
+  const secondId = await save();
+  expect(secondId).not.toBe(firstId);
+
+  await home.click();
+  const ledger = page.getByRole("region", { name: "Saved rehearsals" });
+  const matchingLot = ledger.getByRole("row").filter({ hasText: "ING-A19" });
+  await expect(matchingLot).toHaveCount(2);
+  await ledger.getByRole("searchbox", { name: "Search saved rehearsals" }).fill(firstId);
+  await expect(matchingLot).toHaveCount(1);
+  await matchingLot.getByRole("button", { name: "Open", exact: true }).click();
+  await nav.getByRole("button", { name: "Follow-up", exact: true }).click();
+  await page.getByText("Full saved reference", { exact: true }).click();
+  await expect(page.getByText(/^ID /).locator("code")).toHaveText(firstId);
+});
