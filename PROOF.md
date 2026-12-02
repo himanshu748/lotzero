@@ -11,5 +11,6 @@ A Jira app for rehearsing a mock product recall and comparing corrections.
 | Claim | Evidence | How to verify |
 | --- | --- | --- |
 | The corrected rerun compares to the exact saved baseline. | [Open evidence](docs/FOLLOW_UP_COMPARISON.md) | Open Follow-up after saving the corrected Northstar rerun. The production receipt records FAIL → PASS and the matching Forge deployment. |
+| The native analyst explained a saved synthetic failure. | [Native Rovo receipt](docs/evidence/native-rovo-2026-12-02.md) | Compare the cited shipment, counterexample and counts with the saved report. |
 
 **Limits.** Northstar is synthetic. The comparison is not a safety or risk-reduction claim, and it does not create Jira issues without approval.
