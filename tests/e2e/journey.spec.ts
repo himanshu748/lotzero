@@ -261,7 +261,7 @@ test("corrected records preserve baseline and export an exact compatible compari
     "## Before and after",
   );
 });
-test("the corrected rerun compares with its exact saved baseline, not a newer match", async ({
+test("the corrected rerun keeps its exact saved baseline after a control edit is undone", async ({
   page,
 }) => {
   async function saveId() {
@@ -290,6 +290,11 @@ test("the corrected rerun compares with its exact saved baseline, not a newer ma
     .getByRole("button", { name: "Replace current work", exact: true })
     .click();
   await expect(page.getByText(/Corrected sample records loaded/)).toBeVisible();
+  await page.getByRole("button", { name: "Rehearse", exact: true }).click();
+  await page.getByRole("button", { name: "Add simulated intervention" }).click();
+  await expect(page.getByRole("heading", { name: "1 proposed intervention", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "0 proposed interventions", exact: true })).toBeVisible();
   const rerun = await saveId();
   await expect(
     page.getByRole("button", { name: "Rerun with corrected sample records", exact: true }),

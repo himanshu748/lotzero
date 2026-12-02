@@ -205,7 +205,6 @@ export function useRehearsal() {
         ...active,
         result: runDrill(active.dataset, active.result.scenario, interventions),
         snapshot: null,
-        baselineId: null,
         actions: [],
       });
       setNotice("Simulated control added. No shipment was changed.");
