@@ -1,5 +1,9 @@
 # LotZero
 
+A Jira app for rehearsing a mock product recall and comparing corrections.
+[Try the public walkthrough](https://lotzero-recall.vercel.app/).
+[Judge proof and limits](PROOF.md).
+
 A product recall starts with a clock. A quality manager has to say where an ingredient lot went, which shipments are tied to it, and which of those ties the records can actually prove. A missing destination, owner or document is the gap that turns a trace into a guess.
 
 LotZero is a Jira app for rehearsing that question before a real recall. You trace one ingredient lot to the shipments on record, see which checks fail or cannot be answered, try a hold while the stock stays where it is, and approve any follow-up task yourself. The rehearsal leaves the safety decision with you.
