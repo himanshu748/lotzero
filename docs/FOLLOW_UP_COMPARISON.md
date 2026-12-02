@@ -4,6 +4,8 @@
 
 The user requested: “Go on and make best possible entries”. In the follow-up, the user explicitly approved the LotZero plan and asked to implement the before/after comparison tied to the exact saved baseline, keeping Northstar labeled synthetic. Approval covers local implementation, testing, Chrome screenshots, and a branch push; it does not cover deployment, a Jira issue write, or a new Rovo prompt.
 
+In a separate production follow-up, the owner replied “Go on, go deeper and win it” when asked whether to promote the merged comparison. This records the decision for the owner to execute the judge-only Forge promotion using [the release checklist](../RELEASE_CHECK.md). It is not a deployment receipt and does not approve Devpost or Vercel changes, Jira issue writes, new Rovo prompts, or distribution changes.
+
 ## Judge path
 
 1. Run **Northstar sample (synthetic)** and save the rehearsal in **Follow-up**.
