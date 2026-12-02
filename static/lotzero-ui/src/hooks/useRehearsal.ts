@@ -45,6 +45,7 @@ export function useRehearsal() {
     dataset: Dataset;
     result: DrillResult;
     snapshot: Snapshot | null;
+    baselineId: string | null;
     actions: JiraAction[];
   } | null>(null);
   const [selectedFinding, setSelectedFinding] = useState<AssertionId | null>(
@@ -61,6 +62,7 @@ export function useRehearsal() {
   } | null>(null);
   const working = useRef(false);
   const saveRequests = useRef(new WeakMap<DrillResult, string>());
+  const savedBaselines = useRef(new Map<string, string>());
   const evidenceView = useRef<EvidenceViewState | undefined>(undefined);
   useEffect(() => {
     let current = true;
@@ -106,9 +108,10 @@ export function useRehearsal() {
     dataset: Dataset,
     result: DrillResult,
     snapshot: Snapshot | null = null,
+    baselineId: string | null = null,
   ) {
     const selected = firstFinding(result, dataset);
-    setActive({ dataset, result, snapshot, actions: snapshot?.actions ?? [] });
+    setActive({ dataset, result, snapshot, baselineId, actions: snapshot?.actions ?? [] });
     setSelectedFinding(selected.assertionId);
     evidenceView.current = {
       selected: selected.recordId ?? "",
@@ -164,14 +167,16 @@ export function useRehearsal() {
           installCase(
             next.dataset,
             runDrill(next.dataset, snapshot.result.scenario, snapshot.result.interventions),
+            null,
+            snapshot.id,
           );
-          setNotice("Corrected sample records loaded with the same simulated controls. Save this rerun, then compare it with the original rehearsal in Follow-up.");
+          setNotice("Corrected sample records loaded with the same simulated controls. Save this rerun to see the comparison with its original rehearsal.");
         });
       },
     );
   }
   function open(snapshot: Snapshot) {
-    const work = () => installCase(snapshot.dataset, snapshot.result, snapshot);
+    const work = () => installCase(snapshot.dataset, snapshot.result, snapshot, savedBaselines.current.get(snapshot.id));
     if (active && !active.snapshot)
       replace(
         "Open this saved report and replace the unsaved rehearsal?",
@@ -221,6 +226,7 @@ export function useRehearsal() {
       active.result.fingerprint,
       requestId,
     );
+    if (active.baselineId) savedBaselines.current.set(saved.id, active.baselineId);
     setActive({ ...active, snapshot: saved, actions: saved.actions });
     setData(await client.bootstrap());
     return saved;
@@ -304,6 +310,7 @@ export function useRehearsal() {
   function reset() {
     void perform("Deleting workspace data", async () => {
       setData(await client.deleteData());
+      savedBaselines.current.clear();
       setActive(null);
       go("home");
       setNotice("Workspace records deleted. Jira issues were not deleted.");

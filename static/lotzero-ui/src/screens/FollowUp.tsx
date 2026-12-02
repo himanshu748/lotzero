@@ -25,6 +25,18 @@ export default function FollowUp({ desk }: { desk: ReturnTypeOfUseRehearsal }) {
     };
   }, [snapshot]);
   if (!snapshot) return null;
+  const canRerun = isNorthstarSample(snapshot.dataset);
+  const baselineId = desk.active?.baselineId ?? null;
+  const reports = (
+    <ReportTools
+      key={snapshot.id}
+      snapshot={snapshot}
+      snapshots={desk.data.snapshots}
+      baselineId={baselineId}
+      onRerunCorrected={canRerun && !desk.busy ? () => desk.rerunCorrected(snapshot) : undefined}
+    />
+  );
+  const highlightReports = canRerun || baselineId !== null;
   return (
     <>
       <div className="follow-up-heading">
@@ -46,6 +58,7 @@ export default function FollowUp({ desk }: { desk: ReturnTypeOfUseRehearsal }) {
           </p>
         </details>
       </div>
+      {highlightReports && reports}
       <JiraApproval
         actions={desk.active!.actions}
         snapshot={snapshot}
@@ -63,16 +76,7 @@ export default function FollowUp({ desk }: { desk: ReturnTypeOfUseRehearsal }) {
         projectKey={desk.data.project?.key}
         local={desk.data.mode === "local"}
       />
-      <ReportTools
-        key={snapshot.id}
-        snapshot={snapshot}
-        snapshots={desk.data.snapshots}
-        onRerunCorrected={
-          isNorthstarSample(snapshot.dataset) && !desk.busy
-            ? () => desk.rerunCorrected(snapshot)
-            : undefined
-        }
-      />
+      {!highlightReports && reports}
     </>
   );
 }

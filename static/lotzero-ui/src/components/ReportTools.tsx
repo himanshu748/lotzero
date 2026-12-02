@@ -11,13 +11,15 @@ import { download } from "./Primitives";
 export default function ReportTools({
   snapshot,
   snapshots,
+  baselineId,
   onRerunCorrected,
 }: {
   snapshot: Snapshot;
   snapshots: Snapshot[];
+  baselineId: string | null;
   onRerunCorrected?: () => void;
 }) {
-  const [previous, setPrevious] = useState("");
+  const [previous, setPrevious] = useState(baselineId ?? "");
   const [format, setFormat] = useState<"json" | "md" | "csv">("json");
   const [notice, setNotice] = useState("");
   const compatible = snapshots.filter(
@@ -31,9 +33,17 @@ export default function ReportTools({
         [...snapshot.result.scenario.assertions].sort().join(),
   );
   const before = compatible.find((item) => item.id === previous);
+  const originatingBaseline = compatible.find((item) => item.id === baselineId);
   const comparison = before
     ? compareDrills(before.result, snapshot.result)
     : null;
+  function assertionTransition(id: string) {
+    const prior = before?.result.assertions.find((assertion) => assertion.id === id);
+    const current = snapshot.result.assertions.find((assertion) => assertion.id === id);
+    return prior && current && prior.status !== current.status
+      ? `${id}: ${prior.status} → ${current.status}`
+      : id;
+  }
   const json = JSON.stringify(
     before && comparison
       ? {
@@ -52,12 +62,17 @@ export default function ReportTools({
         : reportCsv(snapshot, before);
   return (
     <section className="report-tools" aria-label="Saved report tools">
-      <details className="panel report-disclosure">
+      <details className="panel report-disclosure" open={Boolean(onRerunCorrected || originatingBaseline) || undefined}>
         <summary>Compare with a previous rehearsal</summary>
+        {onRerunCorrected && (
+          <p>
+            <Button onClick={onRerunCorrected}>Rerun with corrected sample records</Button>
+          </p>
+        )}
         <label>
           Baseline snapshot
           <select
-            value={previous}
+            value={before?.id ?? ""}
             onChange={(event) => setPrevious(event.target.value)}
           >
             <option value="">
@@ -72,9 +87,12 @@ export default function ReportTools({
         </label>
         {comparison ? (
           <div className="comparison-summary">
+            {before && before.id === originatingBaseline?.id && (
+              <p className="field-help">Northstar synthetic records · Comparing this saved rerun with its original rehearsal.</p>
+            )}
             {[
-              ["Improved assertions", comparison.improved],
-              ["Regressed assertions", comparison.regressed],
+              ["Improved assertions", comparison.improved.map(assertionTransition)],
+              ["Regressed assertions", comparison.regressed.map(assertionTransition)],
               ["Unchanged assertions", comparison.unchanged],
               ["New shipment associations", comparison.addedShipments],
               ["Removed shipment associations", comparison.removedShipments],
@@ -84,6 +102,7 @@ export default function ReportTools({
                 <p>{(values as string[]).join(", ") || "None"}</p>
               </div>
             ))}
+            <p className="field-help">Shipment associations are not proof of contamination or reduced risk.</p>
           </div>
         ) : (
           <>
@@ -92,11 +111,6 @@ export default function ReportTools({
               then compare. A removed association alone does not establish reduced
               risk.
             </p>
-            {onRerunCorrected && (
-              <Button onClick={onRerunCorrected}>
-                Rerun with corrected sample records
-              </Button>
-            )}
           </>
         )}
       </details>

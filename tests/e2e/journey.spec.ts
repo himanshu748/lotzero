@@ -261,16 +261,28 @@ test("corrected records preserve baseline and export an exact compatible compari
     "## Before and after",
   );
 });
-test("follow-up reruns the saved sample on corrected records in one step", async ({
+test("the corrected rerun keeps its exact saved baseline after a control edit is undone", async ({
   page,
 }) => {
+  async function saveId() {
+    await page.getByRole("button", { name: "Save and follow up", exact: true }).click();
+    await page.getByText("Full saved reference", { exact: true }).click();
+    return page.getByText(/^ID /).locator("code").innerText();
+  }
   await sample(page);
-  await page
-    .getByRole("button", { name: "Save and follow up", exact: true })
-    .click();
-  await page
-    .getByText("Compare with a previous rehearsal", { exact: true })
-    .click();
+  const original = await saveId();
+  await home(page);
+  await page.getByRole("button", { name: "Start a new drill", exact: true }).click();
+  await page.getByLabel("Scenario effective time (UTC)").fill("2026-10-28T09:00");
+  await page.getByRole("button", { name: "Run rehearsal", exact: true }).click();
+  const newer = await saveId();
+  expect(newer).not.toBe(original);
+  await home(page);
+  const ledger = page.getByRole("region", { name: "Saved rehearsals" });
+  await ledger.getByRole("searchbox", { name: "Search saved rehearsals" }).fill(original);
+  await ledger.getByRole("button", { name: "Open", exact: true }).click();
+  await page.getByRole("navigation", { name: "Rehearsal navigation" })
+    .getByRole("button", { name: "Follow-up", exact: true }).click();
   await page
     .getByRole("button", { name: "Rerun with corrected sample records", exact: true })
     .click();
@@ -278,17 +290,35 @@ test("follow-up reruns the saved sample on corrected records in one step", async
     .getByRole("button", { name: "Replace current work", exact: true })
     .click();
   await expect(page.getByText(/Corrected sample records loaded/)).toBeVisible();
-  await page
-    .getByRole("button", { name: "Save and follow up", exact: true })
-    .click();
-  await page
-    .getByText("Compare with a previous rehearsal", { exact: true })
-    .click();
+  await page.getByRole("button", { name: "Rehearse", exact: true }).click();
+  await page.getByRole("button", { name: "Add simulated intervention" }).click();
+  await expect(page.getByRole("heading", { name: "1 proposed intervention", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "0 proposed interventions", exact: true })).toBeVisible();
+  const rerun = await saveId();
   await expect(
     page.getByRole("button", { name: "Rerun with corrected sample records", exact: true }),
   ).toHaveCount(0);
-  await page.getByLabel("Baseline snapshot").selectOption({ index: 1 });
-  await expect(page.locator(".comparison-summary")).toContainText("shipment-destination");
+  const baseline = page.getByLabel("Baseline snapshot");
+  await expect(baseline).toHaveValue(original);
+  await expect(baseline.locator("option")).toHaveCount(3);
+  const summary = page.locator(".comparison-summary");
+  await expect(summary).toContainText("Northstar synthetic records");
+  await expect(summary).toContainText("shipment-destination: FAIL → PASS");
+  await mkdir(evidence, { recursive: true });
+  const comparisonPanel = summary.locator("..");
+  await comparisonPanel.screenshot({ path: `${evidence}/exact-baseline-desktop.png` });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await comparisonPanel.screenshot({ path: `${evidence}/exact-baseline-390.png` });
+  await exports(page);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "JSON", exact: true }).click();
+  const report = JSON.parse(await readFile(await (await download).path(), "utf8"));
+  expect(report.id).toBe(rerun);
+  expect(report.comparison.baselineSnapshot.id).toBe(original);
+  expect(report.comparison.result.improved).toContain("shipment-destination");
+  await baseline.selectOption(newer);
+  await expect(baseline).toHaveValue(newer);
   await home(page);
   await expect(page.getByText("Records loaded:")).toContainText("synthetic-v2");
 });
@@ -304,9 +334,6 @@ test("corrected rerun keeps the baseline's simulated controls", async ({
     .getByRole("button", { name: "Save and follow up", exact: true })
     .click();
   await page
-    .getByText("Compare with a previous rehearsal", { exact: true })
-    .click();
-  await page
     .getByRole("button", { name: "Rerun with corrected sample records", exact: true })
     .click();
   await page
@@ -316,10 +343,7 @@ test("corrected rerun keeps the baseline's simulated controls", async ({
   await page
     .getByRole("button", { name: "Save and follow up", exact: true })
     .click();
-  await page
-    .getByText("Compare with a previous rehearsal", { exact: true })
-    .click();
-  await page.getByLabel("Baseline snapshot").selectOption({ index: 1 });
+  await expect(page.getByLabel("Baseline snapshot")).not.toHaveValue("");
   const summary = page.locator(".comparison-summary");
   await expect(summary).toContainText("shipment-destination");
   await expect(summary).toContainText(/Regressed assertions\s*None/);
