@@ -1,0 +1,20 @@
+$ forge install list -e production
+Captured on 2026-12-02 (UTC). Contributor names and installation IDs omitted.
+
+
+Showing all the current installations and connections for your app.
+┌──────────────────────────────────────┬─────────────┬──────────────┬───────────────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                                  │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼───────────────────────────────────────────────┼─────────┼────────────┤
+│ [installation ID omitted] │ staging     │ Site         │ lotzero-judge-verify.atlassian.net: Jira      │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼───────────────────────────────────────────────┼─────────┼────────────┤
+│ [installation ID omitted] │ production  │ Site         │ lotzero-judge-verify.atlassian.net: Jira      │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼───────────────────────────────────────────────┼─────────┼────────────┤
+│ [installation ID omitted] │ development │ Site         │ one-atlas-obka.atlassian.net: Jira            │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼───────────────────────────────────────────────┼─────────┼────────────┤
+│ [installation ID omitted] │ production  │ Site         │ one-atlas-obka.atlassian.net: Jira            │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼───────────────────────────────────────────────┼─────────┼────────────┤
+│ [installation ID omitted] │ production  │ Site         │ codegeist26-judge-dev-jha.atlassian.net: Jira │ 2       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴───────────────────────────────────────────────┴─────────┴────────────┘
+
+View the full list in the developer console: https://developer.atlassian.com/console/myapps/[installation ID omitted]/monitoring/installations
