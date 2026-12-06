@@ -1,5 +1,7 @@
 # LotZero — owner promotion checklist
 
+**December 2 production reference.** The [recorded judge release](docs/FOLLOW_UP_COMPARISON.md#production-release-receipt--2-december-2026) is LotZero-Judge 2.9.0, from source `acdcc19fe427323b3eea345f269a499610427ec2`. The production deployment and installation lists report only major version 2. This checklist applies to any later promotion; the historical release receipt does not authorize a new deployment or installation change.
+
 **Development 2.11.0 is deployed; production remains gated.** Source `7993c31` passed the isolated build, full lint and development deployment. See [current native verification and limits](docs/DEVELOPMENT_2_11_VERIFICATION_2026-11-17.md). The core Jira flow, actual JSON/Markdown/CSV downloads and byte-identical JSON clipboard delivery now pass on 2.11. No new Jira issue or Rovo prompt was used. The owner performs any production promotion and public edits. No install/tunnel/sharing/public change occurred.
 
 ## Review the isolated candidate
