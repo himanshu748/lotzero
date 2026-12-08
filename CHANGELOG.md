@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Codegeist polish, 8 December 2026
+
+- README: Rovo is optional (analyst only); judge check in 90 seconds; judge edition described as 2.9.0 from `acdcc19`.
+- `docs/JUDGE_VERSION_MAP.md`: install link vs `main` vs hosted preview. No runtime change since `acdcc19`.
+- `npm audit fix` (non-forced): 41 → 18 advisories; production tree unchanged at 2 moderate. See `docs/DEPENDENCY_REVIEW_2026-12.md`.
+- No deployment, installation or Marketplace change.
+
 ## Unreleased — repository presentation
 
 - The README opens on the recall, the Jira Cloud with Rovo prerequisite, and the signed install link.
