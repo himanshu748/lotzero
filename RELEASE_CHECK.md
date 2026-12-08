@@ -32,7 +32,7 @@ Do not run the edition-selection/registration helper or change sharing/distribut
 ## Gates before hosting
 
 - [x] Existing Forge authentication and full Forge lint passed for development on 15 and 16 November. Keep tokens out of source/chat and rerun lint before a later rollout; SDK validation remains a separate check.
-- [ ] Review/remediate the refreshed dependency audit or record an explicit owner risk decision: six moderate production advisories, 43 total including five critical tooling entries. No forced update was performed.
+- [ ] Review/remediate the refreshed dependency audit or record an explicit owner risk decision. On 8 Dec 2026 after a non-forced `npm audit fix`: 2 moderate production advisories, 18 total including 3 critical tooling entries ([review](docs/DEPENDENCY_REVIEW_2026-12.md)). No forced update was performed.
 - [ ] Review hosted privacy reporting/erasure, imported/free-text requests and operational recovery. The separate development privacy worker does not establish hosted compliance.
 - [ ] Read current deployed/install versions and app identity; historical 2.5.0 production / 2.7.0 development records are not current readback. Record a backup and reviewed recovery route preserving receipts and uncertain claims.
 - [ ] Identify a permitted synthetic-data test site/project and ordinary/denied users. New installation access, real Task writes and model prompts retain their specific approval boundaries.

@@ -12,9 +12,9 @@ LotZero is a Jira app for rehearsing that question before a real recall. You tra
 
 ## Install
 
-**Prerequisites: Jira Cloud with Rovo.**
+**Prerequisites: Jira Cloud.** Rovo is optional: it is needed only for the read-only recall analyst.
 
-Rovo is how the recall analyst reads a saved rehearsal. The trace, the findings and the saved report still work when Rovo cannot be opened. Install as a Jira Cloud site administrator. LotZero does not ask for its own account or API key.
+The trace, the findings, the simulated hold, approved follow-up tasks and the saved report work without Rovo (see [Optional Rovo analyst](docs/INSTALLATION.md#optional-rovo-analyst)). Install as a Jira Cloud site administrator. LotZero does not ask for its own account or API key.
 
 **[Install LotZero on Jira Cloud](https://developer.atlassian.com/console/install/f2443992-e1df-4ee4-b6ee-50abce811c9b?signature=AYABeCHj1xyDGh4AfiSaxSskT%2FUAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBXV32g4gUJV52G1pXsnZE3QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKV6sAADMKdtSrzWiQIBEIA74axB1UJGh1OPgRBtBpzU2As6xxCAITs2rxAICvyZf3xOT46J5O%2B%2BuqEHtGXyS6mUIIvBu5YaGJAuVucAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEDdp0xItlstkI4SFopCqdvAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMtplsX64S7IKbfCKIAgEQgDt%2FSDizjG4YpEMiweej9w3NO5T2Oc7UvB7cw0LBUHFbIXuMZ%2BL3qo0U50BKUBIy82DSnFhDQHpsFBCa1AAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWA%2Fd5iR%2F8ZpgLRrmYynqnMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwQ8YAc3i%2F6Bph5lK0CARCAO7%2FPff%2B813Q30KDsJMkp1N4fitq2Qrh8Ti2jtT7eq0gYG9ssy0BjUeh4m4tzwkyP2wNi%2FWS%2FVmRmqvNkAgAAAAAMAAAQAAAAAAAAAAAAAAAAANZV5P5h3c%2B9wSNcCo2oQGr%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIaJlqkiEl%2FKLsNHSB0DRT%2BQ4UVQ9EOAAzXOVwGIpgNqXQoQajSlcCKLK5r6R70FFfgAq2V2ELXMtpU7XTFl6jBjNg%3D&product=jira)**
 
@@ -23,10 +23,21 @@ Rovo is how the recall analyst reads a saved rehearsal. The trace, the findings 
 3. Open a test project and the **LotZero** page. Use a project with an ordinary Task type, and keep automations from treating a drill task as a live operational action.
 4. Run the fictional Northstar sample for ingredient lot `ING-A19`. Look for shipment `SHIP-002`, whose destination is missing.
 
-The [native installation and verification record](docs/INSTALLATION.md) describes the shared judge build tested in October, with the recall rehearsal and read-only Rovo analyst. The [hosted four-screen preview](https://lotzero-recall.vercel.app/app/) shows the newer interface with fictional data and browser storage. For an exact-source native check or production refresh, follow the [owner release checklist](RELEASE_CHECK.md) and record the version the installer actually serves.
+The [installation and verification record](docs/INSTALLATION.md) describes the judge edition the signed link installs: Forge reported **LotZero-Judge 2.9.0** deployed to production on 2 December 2026 from source `acdcc19`. [Judge version map](docs/JUDGE_VERSION_MAP.md) lists what changed on `main` since then (documentation only). The [hosted preview](https://lotzero-recall.vercel.app/app/) runs the same engine with fictional data and browser storage, and never writes to Jira. For any later production refresh, follow the [owner release checklist](RELEASE_CHECK.md).
 
 - [Submitted demo on YouTube](https://www.youtube.com/watch?v=Z7zlvTNkD2A) · [Codegeist entry on Devpost](https://devpost.com/software/lotzero)
 - [Earlier Jira and Rovo walkthrough](https://youtu.be/KNKdnH8N6kw) (synthetic records, Deepgram narration)
+
+## Judge check in 90 seconds
+
+1. Install with the link above on a Jira Cloud test site you administer, and open a test project's **LotZero** page.
+2. As a project administrator, choose **Run Northstar sample (synthetic)**.
+3. **Rehearsal** opens on ingredient lot `ING-A19` with the failed shipment-destination check selected: **FAIL, 3 of 4 shipments pass**. `SHIP-002` has no recorded destination, on the path `ING-A19 → BATCH-101 → FG-101 → SHIP-002`.
+4. In **Rehearse**, add a hold at `WH-NORTH`. Historical `SHIP-001` stays in the impact.
+5. In **Follow-up**, save the rehearsal and review the proposed tasks. Nothing is pre-selected, and nothing is written to Jira until you approve the exact text.
+6. Optional, with Rovo: ask **Recall rehearsal analyst** about the saved rehearsal, using the handoff on the saved report.
+
+Limits: the Northstar data is fictional. A path is an association between records, not proof of contamination.
 
 ## What you do in the current source preview
 
